@@ -138,7 +138,7 @@ export const posts: Post[] = [
           caption: 'Teacher Dashboard: class completion and streaks',
         },
         {
-          src: '/blog/weakarea.jpeg',
+          src: '/blog/completepractice.jpeg',
           caption: 'See exactly which topics your class is failing',
         },
         {
