@@ -2,6 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { posts, getPost, formatDate } from '@/lib/posts';
+import SalesLetter from '@/components/SalesLetter';
 
 export function generateStaticParams() {
   return posts.map((p) => ({ slug: p.slug }));
@@ -11,7 +12,15 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const post = getPost(slug);
   if (!post) return {};
-  return { title: `${post.title} | Prepzora`, description: post.excerpt };
+  return {
+    title: `${post.title} | Prepzora`,
+    description: post.excerpt,
+    openGraph: {
+      title: post.title,
+      description: post.excerpt,
+      images: [post.cover],
+    },
+  };
 }
 
 export default async function PostPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -19,6 +28,12 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
   const post = getPost(slug);
   if (!post) notFound();
 
+  // Sales-letter layout for offer letters
+  if (post.layout === 'sales') {
+    return <SalesLetter post={post} />;
+  }
+
+  // Standard article layout (e.g. Say Yes campaign)
   return (
     <main className="max-w-3xl mx-auto px-4 sm:px-6 py-10 sm:py-16">
       <Link href="/blog" className="text-sm font-medium text-[#195682] hover:underline">
@@ -41,7 +56,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
         />
       </div>
 
-      <div className="mt-8 space-y-5 text-gray-700 leading-relaxed text-lg">
+      <div className="mt-8 space-y-5 text-gray-700 leading-relaxed text-base sm:text-lg">
         {post.body.map((para, i) => (
           <p key={i}>{para}</p>
         ))}
