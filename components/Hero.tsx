@@ -61,7 +61,7 @@ export default function Hero({ whatsappLink }: { whatsappLink: string }) {
           <div className="bg-white rounded-3xl shadow-2xl p-4 border-8 border-[#195682]">
             <div className="bg-[#DCF8C6] rounded-2xl h-80 sm:h-96 overflow-hidden relative">
               <Image
-                src="/blog/menupage.jpeg"
+                src="/quiz_one.jpeg"
                 alt="WAEC Practice Coach quiz in action on WhatsApp"
                 fill
                 className="object-cover object-top"

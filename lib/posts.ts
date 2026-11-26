@@ -134,8 +134,8 @@ export const posts: Post[] = [
       // Dashboard / WhatsApp screenshots go in /public/blog/weekly-mock-tests/
       screenshots: [
         {
-          src: '/blog/menupage.jpeg',
-          caption: 'Teacher Dashboard: class completion and streaks',
+          src: '/blog/menuone.jpeg',
+          caption: 'Menu page',
         },
         {
           src: '/blog/completepractice.jpeg',
